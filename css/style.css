@@ -1,0 +1,403 @@
+/* Reset mặc định */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #00C4B4; /* Màu chính - xanh cyan từ SkilLed */
+    --accent-color: #F4D03F; /* Màu điểm nhấn - vàng từ SkilLed */
+    --background-color: #F8F9FA; /* Màu nền chính - trắng nhạt */
+    --text-primary: #333333; /* Màu chữ chính */
+    --text-secondary: #666666; /* Màu chữ phụ */
+    --white: #FFFFFF; /* Màu trắng */
+    --border-color: #E0E0E0; /* Màu viền nhạt */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Font hiện đại giống SkilLed */
+    background: url('https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center fixed; /* Hình nền kho bãi từ Pexels */
+    background-size: cover;
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    font-size: 16px;
+    padding: 20px;
+    position: relative;
+}
+
+/* Lớp phủ mờ để tăng độ tương phản */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.5); /* Giảm độ mờ để hình nền rõ hơn */
+    z-index: -1;
+}
+
+/* Header */
+header {
+    background: transparent;
+    color: var(--text-primary);
+    padding: 20px;
+    text-align: center;
+}
+
+header h2 {
+    font-size: 2.5em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between; /* Căn giữa các phần tử */
+    align-items: center;
+    margin: 20px 0;
+    padding: 10px 20px;
+    background: var(--white);
+    border-radius: 50px;
+    box-shadow: var(--shadow-md);
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: nowrap; /* Đảm bảo các link không bị xuống dòng */
+    align-items: center;
+}
+
+nav a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 1em;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    white-space: nowrap; /* Ngăn chữ xuống dòng */
+}
+
+nav a:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+.logout-btn {
+    background: var(--accent-color);
+    color: var(--text-primary);
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.logout-btn:hover {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+/* Container */
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    z-index: 1;
+}
+
+/* Headings */
+h3 {
+    color: var(--text-primary);
+    margin: 20px 0;
+    font-size: 1.8em;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Form */
+form {
+    background: transparent;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: row; /* Chia đều thành hai cột */
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.form-group {
+    flex: 1 1 45%; /* Mỗi nhóm chiếm 45% chiều rộng, chia đều hai bên */
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+
+form input, form select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+form input:focus, form select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 196, 180, 0.2);
+    outline: none;
+}
+
+form button {
+    padding: 12px 30px;
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-md);
+    flex: 1 1 100%; /* Nút "Thêm" chiếm toàn bộ chiều rộng */
+    margin-top: 20px;
+}
+
+form button:hover {
+    background: var(--accent-color);
+    color: var(--text-primary);
+    transform: scale(1.05);
+}
+
+/* Search Form */
+.search-form {
+    background: var(--white);
+    padding: 15px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    box-shadow: var(--shadow-sm);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.search-form input {
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 1em;
+    border: none;
+    border-radius: 25px;
+}
+
+.search-form button {
+    padding: 10px 20px;
+    background: var(--accent-color);
+    color: var(--text-primary);
+    border-radius: 25px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+}
+
+th {
+    background: var(--primary-color);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 1em;
+}
+
+td {
+    color: var(--text-secondary);
+    font-size: 1em;
+    background: var(--white);
+}
+
+tr:nth-child(even) td {
+    background: #F8F9FA;
+}
+
+tr:hover td {
+    background: rgba(0, 196, 180, 0.1);
+    color: var(--text-primary);
+}
+
+td a {
+    padding: 8px 15px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-right: 10px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+td a:first-child {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+td a:last-child {
+    background: #FF6F61;
+    color: var(--white);
+}
+
+td a:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    nav {
+        flex-direction: column; /* Trên mobile, nav xếp dọc */
+        gap: 10px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap; /* Cho phép các link xuống dòng nếu cần */
+        justify-content: center;
+        gap: 10px;
+    }
+
+    form {
+        flex-direction: column; /* Trên mobile, form sẽ xếp dọc */
+    }
+
+    .form-group {
+        flex: 1 1 100%; /* Trên mobile, mỗi nhóm chiếm toàn bộ chiều rộng */
+    }
+
+    form input, form select {
+        max-width: 100%;
+    }
+
+    .search-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-form input {
+        width: 100%;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 0.9em;
+    }
+
+    table {
+        font-size: 0.9em;
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    header h2 {
+        font-size: 1.8em;
+    }
+}
+
+/* Modal */
+.modal {
+    display: none; /* Ẩn modal mặc định */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.modal-content button:first-child {
+    background: #d9534f;
+    color: white;
+}
+
+.modal-content button:last-child {
+    background: #5bc0de;
+    color: white;
+}
+header {
+    width: 100%;
+}
+
+.header-bar h2 {
+    margin: 0;
+    display: inline-block;
+    padding: 8px 20px;
+    background-color: white;
+    border: 2px solid #ddd;
+    border-radius: 999px; /* Cực lớn để luôn bo tròn như viên thuốc */
+}
+.green-box {
+    background-color: #00C2B3; /* Màu đồng nhất với nút Đăng nhập */
+    color: white;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px; /* Bo tròn hoàn toàn thành viên con nhộng */
+    font-weight: bold; /* Tuỳ chọn: chữ đậm cho dễ nhìn */
+    font-size: 14px;    /* Tuỳ chọn: cỡ chữ phù hợp */
+}
